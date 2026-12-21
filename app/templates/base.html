@@ -13,6 +13,7 @@
     <nav>
       <a href="{{ url_for('web.index') }}">Каталог</a>
       <a href="{{ url_for('web.my_bookings') }}">Мои заявки</a>
+      {% if g.user.role == 'lab_assistant' %}<a href="{{ url_for('web.queue') }}">Очередь заявок</a>{% endif %}
       <span class="who">{{ g.user.full_name }} ({{ role_titles[g.user.role] }})</span>
       <form method="post" action="{{ url_for('web.logout') }}" class="inline">
         <button type="submit">Выйти</button>
