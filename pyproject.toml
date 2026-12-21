@@ -21,6 +21,7 @@ max-complexity = 10
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--cov=app --cov-report=term-missing:skip-covered"
 
 [tool.coverage.report]
