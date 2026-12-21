@@ -3,7 +3,7 @@ import sqlite3
 from datetime import date, datetime
 
 from . import repository
-from .models import ACTIVE_STATUSES, APPROVED, AVAILABLE, CANCELLED, PENDING, User
+from .models import ACTIVE_STATUSES, APPROVED, AVAILABLE, CANCELLED, PENDING, REPAIR, User
 from .policies import policy_for
 from .validators import BookingError, parse_date, validate_period, validate_purpose
 
@@ -92,4 +92,30 @@ class BookingService:
         if booking["status"] != PENDING:
             raise BookingError("Заявка уже обработана")
         repository.reject_booking(self.conn, booking["id"], reason)
+        self.conn.commit()
+
+
+class EquipmentService:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def add(self, name_raw, inventory_raw, lab_id) -> int:
+        name = (name_raw or "").strip()
+        inventory = (inventory_raw or "").strip()
+        if not name or not inventory:
+            raise BookingError("Укажите название и инвентарный номер")
+        try:
+            equipment_id = repository.insert_equipment(self.conn, name, inventory, lab_id)
+            self.conn.commit()
+        except sqlite3.IntegrityError:
+            self.conn.rollback()
+            raise BookingError("Прибор с таким инвентарным номером уже есть") from None
+        return equipment_id
+
+    def set_status(self, equipment_id, status) -> None:
+        if status not in (AVAILABLE, REPAIR):
+            raise BookingError("Неизвестное состояние прибора")
+        if repository.get_equipment(self.conn, equipment_id) is None:
+            raise BookingError("Прибор не найден")
+        repository.set_equipment_status(self.conn, equipment_id, status)
         self.conn.commit()

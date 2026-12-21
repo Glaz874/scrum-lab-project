@@ -125,3 +125,15 @@ def reject_booking(conn: sqlite3.Connection, booking_id, reason: str) -> None:
         "UPDATE bookings SET status = 'rejected', reject_reason = ? WHERE id = ?",
         (reason, booking_id),
     )
+
+
+def insert_equipment(conn: sqlite3.Connection, name: str, inventory_number: str, lab_id) -> int:
+    cur = conn.execute(
+        "INSERT INTO equipment (name, inventory_number, lab_id) VALUES (?, ?, ?)",
+        (name, inventory_number, lab_id),
+    )
+    return cur.lastrowid
+
+
+def set_equipment_status(conn: sqlite3.Connection, equipment_id, status: str) -> None:
+    conn.execute("UPDATE equipment SET status = ? WHERE id = ?", (status, equipment_id))
