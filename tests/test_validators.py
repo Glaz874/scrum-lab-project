@@ -21,7 +21,6 @@ def test_parse_date_rejects_garbage(raw):
         parse_date(raw, "Дата")
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: принимаются нестандартные форматы дат")
 @pytest.mark.parametrize("raw", ["20270112", "2027-W02-2"])
 def test_parse_date_rejects_non_gost_formats(raw):
     """Допустим только формат ГГГГ-ММ-ДД (FR-09, текст формы)."""

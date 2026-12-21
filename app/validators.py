@@ -1,4 +1,5 @@
 """Проверка вводимых данных заявки."""
+import re
 from datetime import date, timedelta
 
 from .policies import BookingPolicy
@@ -8,9 +9,15 @@ class BookingError(Exception):
     """Нарушено бизнес-правило заявки; текст показывается пользователю."""
 
 
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
 def parse_date(value: str | None, field: str) -> date:
+    raw = (value or "").strip()
     try:
-        return date.fromisoformat((value or "").strip())
+        if not DATE_RE.fullmatch(raw):
+            raise ValueError(raw)
+        return date.fromisoformat(raw)
     except ValueError:
         raise BookingError(f"{field}: введите дату в формате ГГГГ-ММ-ДД") from None
 
