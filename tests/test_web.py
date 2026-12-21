@@ -94,7 +94,6 @@ def test_my_bookings_empty_message(client, login):
     assert "пока нет заявок" in text(client.get("/bookings"))
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: заявки в одну секунду идут не от новых к старым")
 def test_my_bookings_newest_first(client, login):
     login(TEACHER_ID)
     for start, end, purpose in [

@@ -76,7 +76,7 @@ def bookings_by_user(conn: sqlite3.Connection, user_id) -> list[sqlite3.Row]:
     return conn.execute(
         "SELECT b.id, b.start_date, b.end_date, b.purpose, b.status, b.reject_reason,"
         " e.name AS equipment_name FROM bookings b JOIN equipment e ON e.id = b.equipment_id"
-        " WHERE b.user_id = ? ORDER BY b.created_at DESC",
+        " WHERE b.user_id = ? ORDER BY b.created_at DESC, b.id DESC",
         (user_id,),
     ).fetchall()
 
