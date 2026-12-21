@@ -7,7 +7,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header><strong>АгроЛаб</strong></header>
-  <main>{% block content %}{% endblock %}</main>
+  <header>
+    <strong>АгроЛаб</strong>
+    {% if g.user %}
+    <nav>
+      <a href="{{ url_for('web.index') }}">Каталог</a>
+      <span class="who">{{ g.user.full_name }} ({{ role_titles[g.user.role] }})</span>
+      <form method="post" action="{{ url_for('web.logout') }}" class="inline">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>
