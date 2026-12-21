@@ -1,11 +1,13 @@
 """Веб-маршруты."""
 from functools import wraps
 
-from flask import Blueprint, flash, g, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 
 from . import repository
 from .db import get_db
 from .models import EQUIPMENT_STATUS_TITLES, ROLE_TITLES
+from .services import BookingService
+from .validators import BookingError
 
 bp = Blueprint("web", __name__)
 
@@ -56,3 +58,28 @@ def logout():
 def index():
     items = repository.list_equipment(get_db())
     return render_template("index.html", equipment=items)
+
+
+@bp.route("/equipment/<int:equipment_id>/book", methods=("GET", "POST"))
+@login_required
+def book(equipment_id):
+    db = get_db()
+    equipment = repository.get_equipment(db, equipment_id)
+    if equipment is None:
+        abort(404)
+    form = request.form if request.method == "POST" else {}
+    if request.method == "POST":
+        try:
+            BookingService(db).create(
+                g.user,
+                equipment_id,
+                form.get("start_date"),
+                form.get("end_date"),
+                form.get("purpose"),
+            )
+        except BookingError as exc:
+            flash(str(exc), "error")
+        else:
+            flash("Заявка отправлена и ожидает согласования", "ok")
+            return redirect(url_for("web.index"))
+    return render_template("book.html", equipment=equipment, form=form)
