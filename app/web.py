@@ -1,4 +1,5 @@
 """Веб-маршруты."""
+from datetime import date
 from functools import wraps
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
@@ -138,3 +139,14 @@ def approve_booking(booking_id):
     else:
         flash("Заявка одобрена", "ok")
     return redirect(url_for("web.queue"))
+
+
+@bp.route("/equipment/<int:equipment_id>")
+@login_required
+def equipment_card(equipment_id):
+    db = get_db()
+    equipment = repository.get_equipment(db, equipment_id)
+    if equipment is None:
+        abort(404)
+    busy = repository.upcoming_approved(db, equipment_id, date.today().isoformat())
+    return render_template("equipment.html", equipment=equipment, busy=busy)
