@@ -118,3 +118,10 @@ def upcoming_approved(conn: sqlite3.Connection, equipment_id, today: str) -> lis
         " ORDER BY start_date",
         (equipment_id, today),
     ).fetchall()
+
+
+def reject_booking(conn: sqlite3.Connection, booking_id, reason: str) -> None:
+    conn.execute(
+        "UPDATE bookings SET status = 'rejected', reject_reason = ? WHERE id = ?",
+        (reason, booking_id),
+    )

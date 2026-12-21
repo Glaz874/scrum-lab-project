@@ -81,3 +81,15 @@ class BookingService:
             raise BookingError("Период пересекается с уже одобренной заявкой")
         repository.update_booking_status(self.conn, booking["id"], APPROVED)
         self.conn.commit()
+
+    def reject(self, booking_id, reason_raw) -> None:
+        reason = (reason_raw or "").strip()
+        if not reason:
+            raise BookingError("Укажите причину отклонения")
+        booking = repository.get_booking(self.conn, booking_id)
+        if booking is None:
+            raise BookingError("Заявка не найдена")
+        if booking["status"] != PENDING:
+            raise BookingError("Заявка уже обработана")
+        repository.reject_booking(self.conn, booking["id"], reason)
+        self.conn.commit()

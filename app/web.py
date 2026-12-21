@@ -150,3 +150,17 @@ def equipment_card(equipment_id):
         abort(404)
     busy = repository.upcoming_approved(db, equipment_id, date.today().isoformat())
     return render_template("equipment.html", equipment=equipment, busy=busy)
+
+
+@bp.post("/bookings/<int:booking_id>/reject")
+@login_required
+def reject_booking(booking_id):
+    if not g.user.is_lab_assistant:
+        abort(403)
+    try:
+        BookingService(get_db()).reject(booking_id, request.form.get("reason"))
+    except BookingError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Заявка отклонена", "ok")
+    return redirect(url_for("web.queue"))
