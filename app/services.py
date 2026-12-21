@@ -3,7 +3,7 @@ import sqlite3
 from datetime import date, datetime
 
 from . import repository
-from .models import ACTIVE_STATUSES, AVAILABLE, CANCELLED, User
+from .models import ACTIVE_STATUSES, APPROVED, AVAILABLE, CANCELLED, PENDING, User
 from .validators import BookingError, parse_date, validate_period, validate_purpose
 
 
@@ -61,4 +61,22 @@ class BookingService:
         if booking["status"] not in ACTIVE_STATUSES:
             raise BookingError("Эту заявку уже нельзя отменить")
         repository.update_booking_status(self.conn, booking["id"], CANCELLED)
+        self.conn.commit()
+
+    def approve(self, booking_id) -> None:
+        booking = repository.get_booking(self.conn, booking_id)
+        if booking is None:
+            raise BookingError("Заявка не найдена")
+        if booking["status"] != PENDING:
+            raise BookingError("Заявка уже обработана")
+        conflict = repository.find_approved_conflict(
+            self.conn,
+            booking["id"],
+            booking["equipment_id"],
+            booking["start_date"],
+            booking["end_date"],
+        )
+        if conflict is not None:
+            raise BookingError("Период пересекается с уже одобренной заявкой")
+        repository.update_booking_status(self.conn, booking["id"], APPROVED)
         self.conn.commit()
