@@ -22,12 +22,26 @@ def get_user(conn: sqlite3.Connection, user_id) -> User | None:
     return _user(row)
 
 
-def list_equipment(conn: sqlite3.Connection) -> list[sqlite3.Row]:
-    return conn.execute(
+def list_labs(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    return conn.execute("SELECT id, name, room FROM labs ORDER BY name").fetchall()
+
+
+def list_equipment(conn: sqlite3.Connection, lab_id=None, status=None) -> list[sqlite3.Row]:
+    query = (
         "SELECT e.id, e.name, e.inventory_number, e.status, e.description,"
         " l.name AS lab_name, l.room AS lab_room"
-        " FROM equipment e JOIN labs l ON l.id = e.lab_id ORDER BY e.name"
-    ).fetchall()
+        " FROM equipment e JOIN labs l ON l.id = e.lab_id"
+    )
+    conditions, params = [], []
+    if lab_id:
+        conditions.append("e.lab_id = ?")
+        params.append(lab_id)
+    if status:
+        conditions.append("e.status = ?")
+        params.append(status)
+    if conditions:
+        query += " WHERE " + " AND ".join(conditions)
+    return conn.execute(query + " ORDER BY e.name", params).fetchall()
 
 
 def get_equipment(conn: sqlite3.Connection, equipment_id) -> sqlite3.Row | None:
