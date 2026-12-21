@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ equipment.name }} — АгроЛаб{% endblock %}
+{% block content %}
+<h1>{{ equipment.name }}</h1>
+<p>Инв. номер: {{ equipment.inventory_number }}. Лаборатория: {{ equipment.lab_name }} ({{ equipment.lab_room }}).
+Состояние: {{ equipment_status_titles[equipment.status] }}.</p>
+<p>{{ equipment.description }}</p>
+<h2>Занято (одобренные заявки)</h2>
+{% if busy %}
+<ul>{% for b in busy %}<li>{{ b.start_date }} — {{ b.end_date }}</li>{% endfor %}</ul>
+{% else %}
+<p>Ближайших одобренных заявок нет.</p>
+{% endif %}
+{% if equipment.status == 'available' %}
+<p><a href="{{ url_for('web.book', equipment_id=equipment.id) }}">Подать заявку</a></p>
+{% endif %}
+{% endblock %}

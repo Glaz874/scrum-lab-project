@@ -109,3 +109,12 @@ def find_approved_conflict(conn, booking_id, equipment_id, start: str, end: str)
         " AND start_date <= ? AND end_date >= ? LIMIT 1",
         (equipment_id, booking_id, end, start),
     ).fetchone()
+
+
+def upcoming_approved(conn: sqlite3.Connection, equipment_id, today: str) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT start_date, end_date FROM bookings"
+        " WHERE equipment_id = ? AND status = 'approved' AND end_date >= ?"
+        " ORDER BY start_date",
+        (equipment_id, today),
+    ).fetchall()

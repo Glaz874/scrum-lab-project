@@ -23,7 +23,7 @@
   <tbody>
   {% for e in equipment %}
   <tr>
-    <td>{{ e.name }}</td>
+    <td><a href="{{ url_for('web.equipment_card', equipment_id=e.id) }}">{{ e.name }}</a></td>
     <td>{{ e.inventory_number }}</td>
     <td>{{ e.lab_name }} ({{ e.lab_room }})</td>
     <td>{{ equipment_status_titles[e.status] }}</td>
