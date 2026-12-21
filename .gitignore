@@ -1,0 +1,25 @@
+# Байт-код и виртуальные окружения Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Среды разработки
+.idea/
+.vscode/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.ruff_cache/
+
+# Локальные данные и сборки
+*.log
+*.db
+instance/
+build/
+dist/
+*.egg-info/
+.env
