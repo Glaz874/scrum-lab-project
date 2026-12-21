@@ -1,6 +1,8 @@
 """Проверка вводимых данных заявки."""
 from datetime import date, timedelta
 
+from .policies import BookingPolicy
+
 
 class BookingError(Exception):
     """Нарушено бизнес-правило заявки; текст показывается пользователю."""
@@ -22,20 +24,15 @@ def validate_purpose(purpose: str | None) -> str:
     return purpose
 
 
-def validate_period(start: date, end: date, today: date, role: str) -> None:
+def validate_period(start: date, end: date, today: date, policy: BookingPolicy) -> None:
     if end < start:
         raise BookingError("Дата окончания не может быть раньше даты начала")
     if start < today:
         raise BookingError("Дата начала не может быть в прошлом")
     days = (end - start).days + 1
-    if role == "student":
-        if days > 3:
-            raise BookingError("Студент может бронировать не более 3 дней")
-        if start < today + timedelta(days=1):
-            raise BookingError("Студент подаёт заявку не позднее чем за 1 день до начала")
-    elif role == "teacher":
-        if days > 14:
-            raise BookingError("Преподаватель может бронировать не более 14 дней")
-    elif role == "lab_assistant":
-        if days > 30:
-            raise BookingError("Лаборант может бронировать не более 30 дней")
+    if days > policy.max_days:
+        raise BookingError(f"{policy.title} может бронировать не более {policy.max_days} дн.")
+    if start < today + timedelta(days=policy.min_lead_days):
+        raise BookingError(
+            f"{policy.title} подаёт заявку не позднее чем за {policy.min_lead_days} дн. до начала"
+        )
