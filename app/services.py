@@ -3,7 +3,7 @@ import sqlite3
 from datetime import date, datetime
 
 from . import repository
-from .models import AVAILABLE, User
+from .models import ACTIVE_STATUSES, AVAILABLE, CANCELLED, User
 from .validators import BookingError, parse_date, validate_period, validate_purpose
 
 
@@ -51,3 +51,14 @@ class BookingService:
             self.conn.rollback()
             raise
         return booking_id
+
+    def cancel(self, user: User, booking_id) -> None:
+        booking = repository.get_booking(self.conn, booking_id)
+        if booking is None:
+            raise BookingError("Заявка не найдена")
+        if booking["user_id"] != user.id and not user.is_lab_assistant:
+            raise BookingError("Нельзя отменить чужую заявку")
+        if booking["status"] not in ACTIVE_STATUSES:
+            raise BookingError("Эту заявку уже нельзя отменить")
+        repository.update_booking_status(self.conn, booking["id"], CANCELLED)
+        self.conn.commit()
