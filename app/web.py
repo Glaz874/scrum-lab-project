@@ -60,8 +60,17 @@ def logout():
 @bp.route("/")
 @login_required
 def index():
-    items = repository.list_equipment(get_db())
-    return render_template("index.html", equipment=items)
+    db = get_db()
+    lab_id = request.args.get("lab_id", type=int)
+    status = request.args.get("status")
+    items = repository.list_equipment(db, lab_id=lab_id, status=status)
+    return render_template(
+        "index.html",
+        equipment=items,
+        labs=repository.list_labs(db),
+        lab_id=lab_id,
+        status=status,
+    )
 
 
 @bp.route("/equipment/<int:equipment_id>/book", methods=("GET", "POST"))
