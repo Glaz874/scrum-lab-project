@@ -4,3 +4,5 @@ main { max-width: 56rem; margin: 1.5rem auto; padding: 0 1rem; }
 table { border-collapse: collapse; width: 100%; background: #fff; }
 th, td { border: 1px solid #d5ddd2; padding: 0.4rem 0.6rem; text-align: left; }
 .error { color: #a12626; } .ok { color: #1f6b2b; }
+nav { display: inline-flex; gap: 1rem; align-items: center; margin-left: 2rem; }
+nav a { color: #fff; } form.inline { display: inline; }
