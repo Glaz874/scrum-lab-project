@@ -35,3 +35,14 @@
 ## Стиль кода
 
 PEP 8, проверка линтером `ruff` (`ruff check .`). Перед PR запустить тесты: `pytest`.
+
+## Хуки pre-commit
+
+Перед каждым коммитом запускаются `ruff check` и `pytest`:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+Принудительный пропуск (`--no-verify`) допустим только в исключительных случаях и обсуждается в PR.
