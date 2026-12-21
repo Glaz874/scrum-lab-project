@@ -39,7 +39,16 @@ Python 3.12, Flask, SQLite, pytest, ruff, GitHub Actions, Docker.
 
 ## Как запустить
 
-Инструкция появится вместе с каркасом прототипа (ЛР-5).
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+flask --app app run --debug
+```
+
+Приложение откроется на http://127.0.0.1:5000. База SQLite создаётся автоматически
+в каталоге `instance/` и заполняется демо-данными.
+
+Тесты и линтер: `pytest` и `ruff check .`
 
 ## Документация
 
