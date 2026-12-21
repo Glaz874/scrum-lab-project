@@ -13,7 +13,10 @@
     <td>{{ b.start_date }} — {{ b.end_date }}</td>
     <td>{{ b.purpose }}</td>
     <td><form method="post" action="{{ url_for('web.approve_booking', booking_id=b.id) }}" class="inline">
-      <button type="submit">Одобрить</button></form></td>
+      <button type="submit">Одобрить</button></form>
+      <form method="post" action="{{ url_for('web.reject_booking', booking_id=b.id) }}" class="inline">
+        <input type="text" name="reason" placeholder="Причина отклонения" size="24">
+        <button type="submit">Отклонить</button></form></td>
   </tr>
   {% endfor %}
   </tbody>
