@@ -77,3 +77,21 @@ def get_booking(conn: sqlite3.Connection, booking_id) -> sqlite3.Row | None:
 
 def update_booking_status(conn: sqlite3.Connection, booking_id, status: str) -> None:
     conn.execute("UPDATE bookings SET status = ? WHERE id = ?", (status, booking_id))
+
+
+def bookings_by_status(conn: sqlite3.Connection, status: str) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT b.id, b.start_date, b.end_date, b.purpose, b.status, b.created_at,"
+        " e.name AS equipment_name, u.full_name AS user_name"
+        " FROM bookings b JOIN equipment e ON e.id = b.equipment_id"
+        " JOIN users u ON u.id = b.user_id WHERE b.status = ? ORDER BY b.created_at",
+        (status,),
+    ).fetchall()
+
+
+def find_approved_conflict(conn, booking_id, equipment_id, start: str, end: str):
+    return conn.execute(
+        "SELECT id FROM bookings WHERE equipment_id = ? AND status = 'approved' AND id != ?"
+        " AND start_date <= ? AND end_date >= ? LIMIT 1",
+        (equipment_id, booking_id, end, start),
+    ).fetchone()
