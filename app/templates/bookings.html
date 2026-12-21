@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки — АгроЛаб{% endblock %}
+{% block content %}
+<h1>Мои заявки</h1>
+{% if bookings %}
+<table>
+  <thead><tr><th>Прибор</th><th>Период</th><th>Цель</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+  <tr>
+    <td>{{ b.equipment_name }}</td>
+    <td>{{ b.start_date }} — {{ b.end_date }}</td>
+    <td>{{ b.purpose }}</td>
+    <td>{{ booking_status_titles[b.status] }}{% if b.reject_reason %}: {{ b.reject_reason }}{% endif %}</td>
+    <td>{% if b.status in ('pending', 'approved') %}
+      <form method="post" action="{{ url_for('web.cancel_booking', booking_id=b.id) }}" class="inline">
+        <button type="submit">Отменить</button></form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>У вас пока нет заявок. Выберите прибор в каталоге и нажмите «Заявка».</p>
+{% endif %}
+{% endblock %}
