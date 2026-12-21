@@ -5,7 +5,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 
 from . import repository
 from .db import get_db
-from .models import BOOKING_STATUS_TITLES, EQUIPMENT_STATUS_TITLES, ROLE_TITLES
+from .models import BOOKING_STATUS_TITLES, EQUIPMENT_STATUS_TITLES, PENDING, ROLE_TITLES
 from .services import BookingService
 from .validators import BookingError
 
@@ -106,3 +106,26 @@ def cancel_booking(booking_id):
     else:
         flash("Заявка отменена", "ok")
     return redirect(url_for("web.my_bookings"))
+
+
+@bp.route("/queue")
+@login_required
+def queue():
+    if not g.user.is_lab_assistant:
+        abort(403)
+    items = repository.bookings_by_status(get_db(), PENDING)
+    return render_template("queue.html", bookings=items)
+
+
+@bp.post("/bookings/<int:booking_id>/approve")
+@login_required
+def approve_booking(booking_id):
+    if not g.user.is_lab_assistant:
+        abort(403)
+    try:
+        BookingService(get_db()).approve(booking_id)
+    except BookingError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Заявка одобрена", "ok")
+    return redirect(url_for("web.queue"))

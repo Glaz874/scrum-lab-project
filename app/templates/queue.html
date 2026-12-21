@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Очередь заявок — АгроЛаб{% endblock %}
+{% block content %}
+<h1>Очередь заявок</h1>
+{% if bookings %}
+<table>
+  <thead><tr><th>Кто</th><th>Прибор</th><th>Период</th><th>Цель</th><th></th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+  <tr>
+    <td>{{ b.user_name }}</td>
+    <td>{{ b.equipment_name }}</td>
+    <td>{{ b.start_date }} — {{ b.end_date }}</td>
+    <td>{{ b.purpose }}</td>
+    <td><form method="post" action="{{ url_for('web.approve_booking', booking_id=b.id) }}" class="inline">
+      <button type="submit">Одобрить</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Новых заявок нет.</p>
+{% endif %}
+{% endblock %}
