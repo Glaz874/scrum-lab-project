@@ -23,6 +23,7 @@
 | S17 | JSON API каталога | Инфраструктура и интеграции | Could | 3 | — | — | [#30](https://github.com/Glaz874/scrum-lab-project/issues/30) |
 | S18 | Сообщение о смене статуса в интерфейсе | Согласование и выдача | Could | 3 | — | — | [#31](https://github.com/Glaz874/scrum-lab-project/issues/31) |
 | S19 | Email-уведомления о заявках | Согласование и выдача | Won't | 5 | — | — | [#32](https://github.com/Glaz874/scrum-lab-project/issues/32) |
+| S20 | Заявка от имени студента (CR-01) | Заявки на бронирование | Could | 3 | — | — | [#35](https://github.com/Glaz874/scrum-lab-project/issues/35) |
 
 Итого: Must — 26 SP, Should — 15 SP, Could — 14 SP, Won't — 5 SP.
 
