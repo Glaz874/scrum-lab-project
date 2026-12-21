@@ -39,7 +39,11 @@ class LabAssistantPolicy(BookingPolicy):
     title = "Лаборант"
 
 
-_POLICIES = {STUDENT: StudentPolicy(), TEACHER: TeacherPolicy(), LAB_ASSISTANT: LabAssistantPolicy()}
+_POLICIES = {
+    STUDENT: StudentPolicy(),
+    TEACHER: TeacherPolicy(),
+    LAB_ASSISTANT: LabAssistantPolicy(),
+}
 
 
 def policy_for(role: str) -> BookingPolicy:
