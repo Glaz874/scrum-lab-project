@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Новый прибор — АгроЛаб{% endblock %}
+{% block content %}
+<h1>Добавить прибор</h1>
+<form method="post">
+  <p><label>Название <input type="text" name="name"></label></p>
+  <p><label>Инвентарный номер <input type="text" name="inventory_number"></label></p>
+  <p><label>Лаборатория
+    <select name="lab_id">{% for l in labs %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select>
+  </label></p>
+  <button type="submit">Добавить</button>
+</form>
+{% endblock %}

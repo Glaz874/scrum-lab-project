@@ -35,4 +35,5 @@
 {% else %}
 <p>Оборудование не найдено.</p>
 {% endif %}
+{% if g.user.role == 'lab_assistant' %}<p><a href="{{ url_for('web.new_equipment') }}">Добавить прибор</a></p>{% endif %}
 {% endblock %}

@@ -7,7 +7,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 from . import repository
 from .db import get_db
 from .models import BOOKING_STATUS_TITLES, EQUIPMENT_STATUS_TITLES, PENDING, ROLE_TITLES
-from .services import BookingService
+from .services import BookingService, EquipmentService
 from .validators import BookingError
 
 bp = Blueprint("web", __name__)
@@ -164,3 +164,38 @@ def reject_booking(booking_id):
     else:
         flash("Заявка отклонена", "ok")
     return redirect(url_for("web.queue"))
+
+
+@bp.route("/equipment/new", methods=("GET", "POST"))
+@login_required
+def new_equipment():
+    if not g.user.is_lab_assistant:
+        abort(403)
+    db = get_db()
+    if request.method == "POST":
+        try:
+            EquipmentService(db).add(
+                request.form.get("name"),
+                request.form.get("inventory_number"),
+                request.form.get("lab_id"),
+            )
+        except BookingError as exc:
+            flash(str(exc), "error")
+        else:
+            flash("Прибор добавлен", "ok")
+            return redirect(url_for("web.index"))
+    return render_template("equipment_new.html", labs=repository.list_labs(db))
+
+
+@bp.post("/equipment/<int:equipment_id>/status")
+@login_required
+def change_equipment_status(equipment_id):
+    if not g.user.is_lab_assistant:
+        abort(403)
+    try:
+        EquipmentService(get_db()).set_status(equipment_id, request.form.get("status"))
+    except BookingError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Состояние прибора изменено", "ok")
+    return redirect(url_for("web.equipment_card", equipment_id=equipment_id))
