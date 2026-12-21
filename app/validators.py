@@ -1,5 +1,7 @@
 """Проверка вводимых данных заявки."""
-from datetime import date
+from datetime import date, timedelta
+
+from .policies import BookingPolicy
 
 
 class BookingError(Exception):
@@ -22,8 +24,15 @@ def validate_purpose(purpose: str | None) -> str:
     return purpose
 
 
-def validate_period(start: date, end: date, today: date) -> None:
+def validate_period(start: date, end: date, today: date, policy: BookingPolicy) -> None:
     if end < start:
         raise BookingError("Дата окончания не может быть раньше даты начала")
     if start < today:
         raise BookingError("Дата начала не может быть в прошлом")
+    days = (end - start).days + 1
+    if days > policy.max_days:
+        raise BookingError(f"{policy.title} может бронировать не более {policy.max_days} дн.")
+    if start < today + timedelta(days=policy.min_lead_days):
+        raise BookingError(
+            f"{policy.title} подаёт заявку не позднее чем за {policy.min_lead_days} дн. до начала"
+        )

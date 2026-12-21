@@ -4,6 +4,7 @@ from datetime import date, datetime
 
 from . import repository
 from .models import ACTIVE_STATUSES, APPROVED, AVAILABLE, CANCELLED, PENDING, User
+from .policies import policy_for
 from .validators import BookingError, parse_date, validate_period, validate_purpose
 
 
@@ -25,7 +26,7 @@ class BookingService:
         start = parse_date(start_raw, "Дата начала")
         end = parse_date(end_raw, "Дата окончания")
         purpose = validate_purpose(purpose_raw)
-        validate_period(start, end, today)
+        validate_period(start, end, today, policy_for(user.role))
 
         self.conn.execute("BEGIN IMMEDIATE")
         try:
