@@ -1,0 +1,41 @@
+# Отчёт статического анализа — ПОСЛЕ (ветка refactor/tech-debt)
+
+## ruff (расширенный набор правил), app/ и tests/
+All checks passed!
+
+## radon: цикломатическая сложность (блоки B и выше)
+app/web.py
+    F 93:0 book - B (6)
+app/services.py
+    M 104:4 EquipmentService.add - B (7)
+    M 19:4 BookingService.create - B (6)
+64 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.203125)
+
+## radon: индекс сопровождаемости
+app/repository.py - A (55.87)
+app/__init__.py - A (72.90)
+app/web.py - A (34.79)
+app/policies.py - A (100.00)
+app/services.py - A (40.61)
+app/validators.py - A (49.71)
+app/models.py - A (62.77)
+app/db.py - A (55.99)
+
+## radon: размер
+** Total **
+    LOC: 725
+    LLOC: 435
+    SLOC: 572
+    Comments: 3
+    Single comments: 15
+    Multi: 0
+    Blank: 138
+
+## pytest --cov
+TOTAL               405     13    97%
+Required test coverage of 80.0% reached. Total coverage: 96.79%
+88 passed in 1.05s
+
+## повторы проверки роли в web.py
+abort(403) в обработчиках: 1 (до: 5)
