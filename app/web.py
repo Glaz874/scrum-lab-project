@@ -5,7 +5,7 @@ from flask import Blueprint, flash, g, redirect, render_template, request, sessi
 
 from . import repository
 from .db import get_db
-from .models import ROLE_TITLES
+from .models import EQUIPMENT_STATUS_TITLES, ROLE_TITLES
 
 bp = Blueprint("web", __name__)
 
@@ -18,7 +18,7 @@ def load_user():
 
 @bp.app_context_processor
 def inject_titles():
-    return {"role_titles": ROLE_TITLES}
+    return {"role_titles": ROLE_TITLES, "equipment_status_titles": EQUIPMENT_STATUS_TITLES}
 
 
 def login_required(view):
@@ -54,4 +54,5 @@ def logout():
 @bp.route("/")
 @login_required
 def index():
-    return render_template("index.html")
+    items = repository.list_equipment(get_db())
+    return render_template("index.html", equipment=items)

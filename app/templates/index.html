@@ -1,5 +1,21 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>АгроЛаб</h1>
-<p>Учёт заявок на оборудование и лабораторные ресурсы факультета агрономии.</p>
+<h1>Каталог оборудования</h1>
+{% if equipment %}
+<table>
+  <thead><tr><th>Название</th><th>Инв. номер</th><th>Лаборатория</th><th>Состояние</th></tr></thead>
+  <tbody>
+  {% for e in equipment %}
+  <tr>
+    <td>{{ e.name }}</td>
+    <td>{{ e.inventory_number }}</td>
+    <td>{{ e.lab_name }} ({{ e.lab_room }})</td>
+    <td>{{ equipment_status_titles[e.status] }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Оборудование не найдено.</p>
+{% endif %}
 {% endblock %}

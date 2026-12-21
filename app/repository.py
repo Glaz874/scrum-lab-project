@@ -20,3 +20,11 @@ def get_user(conn: sqlite3.Connection, user_id) -> User | None:
         "SELECT id, full_name, role FROM users WHERE id = ?", (user_id,)
     ).fetchone()
     return _user(row)
+
+
+def list_equipment(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT e.id, e.name, e.inventory_number, e.status, e.description,"
+        " l.name AS lab_name, l.room AS lab_room"
+        " FROM equipment e JOIN labs l ON l.id = e.lab_id ORDER BY e.name"
+    ).fetchall()
