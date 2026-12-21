@@ -56,3 +56,24 @@ def insert_booking(conn, user_id, equipment_id, start: str, end: str, purpose: s
         (user_id, equipment_id, start, end, purpose, created_at),
     )
     return cur.lastrowid
+
+
+def bookings_by_user(conn: sqlite3.Connection, user_id) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT b.id, b.start_date, b.end_date, b.purpose, b.status, b.reject_reason,"
+        " e.name AS equipment_name FROM bookings b JOIN equipment e ON e.id = b.equipment_id"
+        " WHERE b.user_id = ? ORDER BY b.created_at DESC",
+        (user_id,),
+    ).fetchall()
+
+
+def get_booking(conn: sqlite3.Connection, booking_id) -> sqlite3.Row | None:
+    return conn.execute(
+        "SELECT id, user_id, equipment_id, start_date, end_date, status FROM bookings"
+        " WHERE id = ?",
+        (booking_id,),
+    ).fetchone()
+
+
+def update_booking_status(conn: sqlite3.Connection, booking_id, status: str) -> None:
+    conn.execute("UPDATE bookings SET status = ? WHERE id = ?", (status, booking_id))

@@ -5,7 +5,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 
 from . import repository
 from .db import get_db
-from .models import EQUIPMENT_STATUS_TITLES, ROLE_TITLES
+from .models import BOOKING_STATUS_TITLES, EQUIPMENT_STATUS_TITLES, ROLE_TITLES
 from .services import BookingService
 from .validators import BookingError
 
@@ -20,7 +20,11 @@ def load_user():
 
 @bp.app_context_processor
 def inject_titles():
-    return {"role_titles": ROLE_TITLES, "equipment_status_titles": EQUIPMENT_STATUS_TITLES}
+    return {
+        "role_titles": ROLE_TITLES,
+        "equipment_status_titles": EQUIPMENT_STATUS_TITLES,
+        "booking_status_titles": BOOKING_STATUS_TITLES,
+    }
 
 
 def login_required(view):
@@ -81,5 +85,24 @@ def book(equipment_id):
             flash(str(exc), "error")
         else:
             flash("Заявка отправлена и ожидает согласования", "ok")
-            return redirect(url_for("web.index"))
+            return redirect(url_for("web.my_bookings"))
     return render_template("book.html", equipment=equipment, form=form)
+
+
+@bp.route("/bookings")
+@login_required
+def my_bookings():
+    items = repository.bookings_by_user(get_db(), g.user.id)
+    return render_template("bookings.html", bookings=items)
+
+
+@bp.post("/bookings/<int:booking_id>/cancel")
+@login_required
+def cancel_booking(booking_id):
+    try:
+        BookingService(get_db()).cancel(g.user, booking_id)
+    except BookingError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Заявка отменена", "ok")
+    return redirect(url_for("web.my_bookings"))
