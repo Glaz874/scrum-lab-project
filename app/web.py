@@ -38,6 +38,20 @@ def login_required(view):
     return wrapped
 
 
+def lab_assistant_required(view):
+    """Доступ только для лаборанта: гость — на вход, остальные — 403 (ADR-005)."""
+
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if g.user is None:
+            return redirect(url_for("web.login"))
+        if not g.user.is_lab_assistant:
+            abort(403)
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
 @bp.route("/login", methods=("GET", "POST"))
 def login():
     db = get_db()
@@ -119,19 +133,15 @@ def cancel_booking(booking_id):
 
 
 @bp.route("/queue")
-@login_required
+@lab_assistant_required
 def queue():
-    if not g.user.is_lab_assistant:
-        abort(403)
     items = repository.bookings_by_status(get_db(), PENDING)
     return render_template("queue.html", bookings=items)
 
 
 @bp.post("/bookings/<int:booking_id>/approve")
-@login_required
+@lab_assistant_required
 def approve_booking(booking_id):
-    if not g.user.is_lab_assistant:
-        abort(403)
     try:
         BookingService(get_db()).approve(booking_id)
     except BookingError as exc:
@@ -153,10 +163,8 @@ def equipment_card(equipment_id):
 
 
 @bp.post("/bookings/<int:booking_id>/reject")
-@login_required
+@lab_assistant_required
 def reject_booking(booking_id):
-    if not g.user.is_lab_assistant:
-        abort(403)
     try:
         BookingService(get_db()).reject(booking_id, request.form.get("reason"))
     except BookingError as exc:
@@ -167,10 +175,8 @@ def reject_booking(booking_id):
 
 
 @bp.route("/equipment/new", methods=("GET", "POST"))
-@login_required
+@lab_assistant_required
 def new_equipment():
-    if not g.user.is_lab_assistant:
-        abort(403)
     db = get_db()
     if request.method == "POST":
         try:
@@ -188,10 +194,8 @@ def new_equipment():
 
 
 @bp.post("/equipment/<int:equipment_id>/status")
-@login_required
+@lab_assistant_required
 def change_equipment_status(equipment_id):
-    if not g.user.is_lab_assistant:
-        abort(403)
     try:
         EquipmentService(get_db()).set_status(equipment_id, request.form.get("status"))
     except BookingError as exc:
