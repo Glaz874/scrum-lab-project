@@ -1,5 +1,7 @@
 # АгроЛаб
 
+[![CI](https://github.com/Glaz874/scrum-lab-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Glaz874/scrum-lab-project/actions/workflows/ci.yml)
+
 **Система учёта заявок на оборудование и лабораторные ресурсы факультета агрономии.**
 
 Командный проект группы 52141 («Прикладная информатика», 3 курс) по дисциплине
@@ -50,10 +52,24 @@ flask --app app run --debug
 
 Тесты и линтер: `pytest` и `ruff check .`
 
+Без `--debug` задайте `SECRET_KEY`: `SECRET_KEY=... flask --app app run`.
+
+### Docker
+
+```bash
+docker build -t agrolab .
+docker run -p 8000:8000 -e SECRET_KEY=... -v agrolab-data:/data agrolab
+```
+
+Подробности — в [docs/ci-cd.md](docs/ci-cd.md).
+
 ## Документация
 
 - правила работы команды: [CONTRIBUTING.md](CONTRIBUTING.md);
 - состав авторов: [authors.md](authors.md);
 - протоколы встреч: [docs/protocols/](docs/protocols/);
 - шаблоны: [docs/templates/](docs/templates/);
-- план проекта: `docs/plan/` (появится на ЛР-3).
+- план проекта: [docs/plan/](docs/plan/), требования: [docs/requirements/](docs/requirements/);
+- архитектура: [docs/architecture/](docs/architecture/), модели: [docs/uml/](docs/uml/);
+- тестирование: [docs/testing/](docs/testing/), качество: [docs/quality/](docs/quality/);
+- CI/CD и Docker: [docs/ci-cd.md](docs/ci-cd.md).
