@@ -152,7 +152,6 @@ def test_equipment_add_requires_fields(conn, name, inv):
         EquipmentService(conn).add(name, inv, 1)
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: неверная лаборатория даёт сообщение про дубль номера")
 @pytest.mark.parametrize("lab_id", [None, "abc", 9999])
 def test_equipment_add_invalid_lab_gives_correct_message(conn, lab_id):
     """Некорректная лаборатория не должна маскироваться под «дубль номера»."""

@@ -104,6 +104,8 @@ class EquipmentService:
         inventory = (inventory_raw or "").strip()
         if not name or not inventory:
             raise BookingError("Укажите название и инвентарный номер")
+        if repository.get_lab(self.conn, lab_id) is None:
+            raise BookingError("Выберите лабораторию из списка")
         try:
             equipment_id = repository.insert_equipment(self.conn, name, inventory, lab_id)
             self.conn.commit()
