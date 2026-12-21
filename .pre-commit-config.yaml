@@ -1,0 +1,15 @@
+# Установка: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (линтер)
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: pytest
+        name: pytest (быстрые тесты)
+        entry: python -m pytest -q
+        language: system
+        pass_filenames: false
+        types: [python]
