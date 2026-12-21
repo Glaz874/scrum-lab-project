@@ -127,6 +127,10 @@ def reject_booking(conn: sqlite3.Connection, booking_id, reason: str) -> None:
     )
 
 
+def get_lab(conn: sqlite3.Connection, lab_id) -> sqlite3.Row | None:
+    return conn.execute("SELECT id, name, room FROM labs WHERE id = ?", (lab_id,)).fetchone()
+
+
 def insert_equipment(conn: sqlite3.Connection, name: str, inventory_number: str, lab_id) -> int:
     cur = conn.execute(
         "INSERT INTO equipment (name, inventory_number, lab_id) VALUES (?, ?, ?)",
