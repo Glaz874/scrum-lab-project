@@ -1,0 +1,57 @@
+# Отчёт статического анализа — ДО (main на коммите 2cd51f3)
+
+## ruff (расширенный набор правил E,F,W,I,B,C90,N,UP,S,SIM,PL,RUF), app/
+app/policies.py:17:12: RUF002 Docstring contains ambiguous `Н` (CYRILLIC CAPITAL LETTER EN). Did you mean `H` (LATIN CAPITAL LETTER H)?
+app/policies.py:17:13: RUF002 Docstring contains ambiguous `а` (CYRILLIC SMALL LETTER A). Did you mean `a` (LATIN SMALL LETTER A)?
+app/policies.py:23:40: RUF002 Docstring contains ambiguous `о` (CYRILLIC SMALL LETTER O). Did you mean `o` (LATIN SMALL LETTER O)?
+app/policies.py:23:41: RUF002 Docstring contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+app/repository.py:57:57: RUF002 Docstring contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+app/repository.py:66:5: PLR0913 Too many parameters in function definition (7 > 5)
+app/repository.py:66:5: PLR0917 Too many positional parameters (7 > 5)
+app/services.py:19:9: PLR0913 Too many parameters in function definition (6 > 5)
+app/services.py:19:9: PLR0917 Too many positional parameters (6 > 5)
+app/services.py:38:36: RUF001 String contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+app/services.py:81:53: RUF001 String contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+app/services.py:114:40: RUF001 String contains ambiguous `с` (CYRILLIC SMALL LETTER ES). Did you mean `c` (LATIN SMALL LETTER C)?
+app/validators.py:22:67: RUF001 String contains ambiguous `М` (CYRILLIC CAPITAL LETTER EM). Did you mean `M` (LATIN CAPITAL LETTER M)?
+app/validators.py:22:68: RUF001 String contains ambiguous `М` (CYRILLIC CAPITAL LETTER EM). Did you mean `M` (LATIN CAPITAL LETTER M)?
+app/validators.py:27:23: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+app/validators.py:29:23: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+app/web.py:1:4: RUF002 Docstring contains ambiguous `В` (CYRILLIC CAPITAL LETTER VE). Did you mean `B` (LATIN CAPITAL LETTER B)?
+app/web.py:1:5: RUF002 Docstring contains ambiguous `е` (CYRILLIC SMALL LETTER IE). Did you mean `e` (LATIN SMALL LETTER E)?
+app/web.py:1:6: RUF002 Docstring contains ambiguous `б` (CYRILLIC SMALL LETTER BE). Did you mean `6` (DIGIT SIX)?
+Found 19 errors.
+
+## radon: цикломатическая сложность (блоки B и выше)
+app/web.py
+    F 79:0 book - B (6)
+app/services.py
+    M 102:4 EquipmentService.add - B (7)
+    M 19:4 BookingService.create - B (6)
+63 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.253968253968254)
+
+## radon: индекс сопровождаемости
+app/repository.py - A (49.99)
+app/__init__.py - A (69.99)
+app/web.py - A (33.51)
+app/policies.py - A (100.00)
+app/services.py - A (34.87)
+app/validators.py - A (50.29)
+app/models.py - A (62.77)
+app/db.py - A (55.99)
+
+## radon: размер
+** Total **
+    LOC: 710
+    LLOC: 430
+    SLOC: 563
+    Comments: 0
+    Single comments: 14
+    Multi: 0
+    Blank: 133
+
+## pytest --cov
+TOTAL               401     13    97%
+Required test coverage of 80.0% reached. Total coverage: 96.76%
+85 passed in 1.05s

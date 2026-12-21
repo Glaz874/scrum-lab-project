@@ -63,7 +63,8 @@ def find_conflict(conn: sqlite3.Connection, equipment_id, start: str, end: str):
     ).fetchone()
 
 
-def insert_booking(conn, user_id, equipment_id, start: str, end: str, purpose: str, created_at):
+def insert_booking(  # noqa: PLR0913, PLR0917 — осознанный остаточный долг TD-07
+    conn, user_id, equipment_id, start: str, end: str, purpose: str, created_at):
     cur = conn.execute(
         "INSERT INTO bookings (user_id, equipment_id, start_date, end_date, purpose, created_at)"
         " VALUES (?, ?, ?, ?, ?, ?)",

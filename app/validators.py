@@ -9,6 +9,8 @@ class BookingError(Exception):
     """Нарушено бизнес-правило заявки; текст показывается пользователю."""
 
 
+PURPOSE_MIN_LENGTH = 5
+PURPOSE_MAX_LENGTH = 200
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
@@ -24,10 +26,10 @@ def parse_date(value: str | None, field: str) -> date:
 
 def validate_purpose(purpose: str | None) -> str:
     purpose = (purpose or "").strip()
-    if len(purpose) < 5:
-        raise BookingError("Цель заявки должна быть не короче 5 символов")
-    if len(purpose) > 200:
-        raise BookingError("Цель заявки должна быть не длиннее 200 символов")
+    if len(purpose) < PURPOSE_MIN_LENGTH:
+        raise BookingError(f"Цель заявки должна быть не короче {PURPOSE_MIN_LENGTH} символов")
+    if len(purpose) > PURPOSE_MAX_LENGTH:
+        raise BookingError(f"Цель заявки должна быть не длиннее {PURPOSE_MAX_LENGTH} символов")
     return purpose
 
 

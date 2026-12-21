@@ -16,7 +16,9 @@ class BookingService:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
 
-    def create(self, user: User, equipment_id, start_raw, end_raw, purpose_raw, today=None) -> int:
+    def create(  # noqa: PLR0913, PLR0917 — осознанный остаточный долг TD-07
+        self, user: User, equipment_id, start_raw, end_raw, purpose_raw, today=None
+    ) -> int:
         today = today or date.today()
         equipment = repository.get_equipment(self.conn, equipment_id)
         if equipment is None:
