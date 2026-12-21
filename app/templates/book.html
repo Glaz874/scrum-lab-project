@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Заявка — АгроЛаб{% endblock %}
+{% block content %}
+<h1>Заявка на: {{ equipment.name }} ({{ equipment.inventory_number }})</h1>
+<form method="post">
+  <p><label>Дата начала <input type="date" name="start_date" value="{{ form.get('start_date', '') }}"></label></p>
+  <p><label>Дата окончания <input type="date" name="end_date" value="{{ form.get('end_date', '') }}"></label></p>
+  <p><label>Цель <input type="text" name="purpose" size="50" value="{{ form.get('purpose', '') }}"></label></p>
+  <button type="submit">Отправить</button>
+</form>
+{% endblock %}

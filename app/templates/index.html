@@ -3,7 +3,7 @@
 <h1>Каталог оборудования</h1>
 {% if equipment %}
 <table>
-  <thead><tr><th>Название</th><th>Инв. номер</th><th>Лаборатория</th><th>Состояние</th></tr></thead>
+  <thead><tr><th>Название</th><th>Инв. номер</th><th>Лаборатория</th><th>Состояние</th><th></th></tr></thead>
   <tbody>
   {% for e in equipment %}
   <tr>
@@ -11,6 +11,7 @@
     <td>{{ e.inventory_number }}</td>
     <td>{{ e.lab_name }} ({{ e.lab_room }})</td>
     <td>{{ equipment_status_titles[e.status] }}</td>
+    <td>{% if e.status == 'available' %}<a href="{{ url_for('web.book', equipment_id=e.id) }}">Заявка</a>{% endif %}</td>
   </tr>
   {% endfor %}
   </tbody>
