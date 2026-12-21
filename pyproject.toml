@@ -9,7 +9,12 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "C90", "N", "UP"]
+select = ["E", "F", "W", "I", "B", "C90", "N", "UP", "S", "SIM", "PL", "RUF"]
+# RUF001-003: «двусмысленные» кириллические буквы — ложные срабатывания для русского текста
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR2004", "PLR0913", "PLR0917"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
