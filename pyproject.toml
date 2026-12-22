@@ -6,6 +6,8 @@ requires-python = ">=3.12"
 
 [tool.ruff]
 line-length = 100
+# расчётные скрипты проектного практикума — документация, не код продукта
+extend-exclude = ["docs"]
 target-version = "py312"
 
 [tool.ruff.lint]
